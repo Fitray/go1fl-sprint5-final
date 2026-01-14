@@ -20,7 +20,7 @@ type DaySteps struct {
 func (ds *DaySteps) Parse(datastring string) (err error) {
 	slice := strings.Split(datastring, ",")
 	if len(slice) != 2 {
-		return errors.New("Incorrect string data input!")
+		return errors.New("incorrect string data input!")
 	}
 
 	steps, err := strconv.Atoi(slice[0])
@@ -28,7 +28,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return err
 	}
 	if steps <= 0 {
-		return errors.New("Steps amount can't be less than 0")
+		return errors.New("steps amount can't be less than 0")
 	}
 
 	dur, err := time.ParseDuration(slice[1])
@@ -36,7 +36,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return err
 	}
 	if dur.Minutes() <= 0 {
-		return errors.New("Duration can't be less than 0")
+		return errors.New("duration can't be less than 0")
 	}
 
 	ds.Steps = steps

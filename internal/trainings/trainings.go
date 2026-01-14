@@ -21,7 +21,7 @@ type Training struct {
 func (t *Training) Parse(datastring string) (err error) {
 	slice := strings.Split(datastring, ",")
 	if len(slice) != 3 {
-		return errors.New("Incorrect string data input!")
+		return errors.New("incorrect string data input!")
 	}
 
 	steps, err := strconv.Atoi(slice[0])
@@ -29,7 +29,7 @@ func (t *Training) Parse(datastring string) (err error) {
 		return err
 	}
 	if steps <= 0 {
-		return errors.New("Steps amount can't be less than 0")
+		return errors.New("steps amount can't be less than 0")
 	}
 
 	dur, err := time.ParseDuration(slice[2])
@@ -37,7 +37,7 @@ func (t *Training) Parse(datastring string) (err error) {
 		return err
 	}
 	if dur <= 0 {
-		return errors.New("Duration can't be less than 0")
+		return errors.New("duration can't be less than 0")
 	}
 
 	t.Steps = steps

@@ -14,17 +14,19 @@ const (
 )
 
 func checkVariables(steps int, weight, height float64, duration time.Duration) error {
-	var err error
 	if steps <= 0 {
-		err = errors.New("Steps amount can't be less than 0")
-	} else if weight <= 0 {
-		err = errors.New("Weight can't be less than 0")
-	} else if height <= 0 {
-		err = errors.New("Height can't be less than 0")
-	} else if duration.Minutes() <= 0 {
-		err = errors.New("Duration can't be less than 0")
+		return errors.New("steps amount can't be less than 0")
 	}
-	return err
+	if weight <= 0 {
+		return errors.New("weight can't be less than 0")
+	}
+	if height <= 0 {
+		return errors.New("height can't be less than 0")
+	}
+	if duration.Minutes() <= 0 {
+		return errors.New("duration can't be less than 0")
+	}
+	return nil
 }
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
@@ -42,7 +44,7 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	}
 
 	mean := MeanSpeed(steps, height, duration)
-	return weight * mean * duration.Minutes() / float64(minInH), nil
+	return weight * mean * duration.Minutes() / minInH, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
@@ -58,5 +60,5 @@ func Distance(steps int, height float64) float64 {
 		return 0
 	}
 
-	return height * stepLengthCoefficient * float64(steps) / float64(mInKm)
+	return height * stepLengthCoefficient * float64(steps) / mInKm
 }
